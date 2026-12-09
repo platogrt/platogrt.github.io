@@ -1,0 +1,140 @@
+/* Coloring Plato's Cave: project page
+   Light page on purpose: every result video has white, baked-in labels. */
+
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --ink: #15171b;
+  --ink-2: #4b5059;
+  --ink-3: #80868f;
+  --rule: #e2e4e8;
+  --accent: #1f4ea8; /* the "Ours" blue from the paper figures */
+
+  --wide: 1100px;
+  --text: 760px;
+  --gutter: 20px;
+
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --display: "Inter Tight", var(--sans);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 17px/1.65 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+img, video { display: block; max-width: 100%; height: auto; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+
+h1, h2, h3 { font-family: var(--display); margin: 0; }
+h2 { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.015em; margin: 0 0 0.8rem; }
+h3 { font-size: 1.15rem; font-weight: 600; margin: 0 0 0.35rem; }
+p { margin: 0 0 1rem; }
+
+/* ---------- header ---------- */
+.masthead { text-align: center; max-width: 900px; margin: 0 auto; padding: 72px var(--gutter) 0; }
+.masthead h1 {
+  font-size: clamp(2.4rem, 6vw, 3.9rem); font-weight: 700;
+  letter-spacing: -0.03em; line-height: 1.02;
+}
+.subtitle { font-size: clamp(1.1rem, 2.2vw, 1.4rem); color: var(--ink-2); margin: 12px 0 0; line-height: 1.35; }
+.authors { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 26px; margin: 30px 0 4px; font-size: 1.08rem; }
+.authors sup, .affiliations sup { font-size: 0.68em; color: var(--ink-3); margin-left: 1px; }
+.affiliations { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 22px; color: var(--ink-2); margin: 0; }
+.equal { font-size: 0.88rem; color: var(--ink-3); margin: 4px 0 0; }
+
+.links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 26px; }
+.link {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 16px 9px 13px; border-radius: 6px;
+  background: var(--ink); color: #fff; font-size: 0.95rem; font-weight: 500;
+}
+.link:hover { background: #33373e; text-decoration: none; }
+.link svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.link[data-soon] { background: #f1f2f4; color: var(--ink-3); pointer-events: none; }
+.link[data-soon]::after { content: "(coming soon)"; font-weight: 400; font-size: 0.85rem; }
+
+/* ---------- teaser ---------- */
+.teaser { max-width: calc(var(--wide) + 2 * var(--gutter)); margin: 48px auto 0; padding: 0 var(--gutter); }
+.teaser-fig { display: block; cursor: zoom-in; }
+.teaser-fig img { width: 100%; }
+.tldr { text-align: center; font-size: 1.15rem; max-width: 40ch; margin: 22px auto 0; line-height: 1.5; }
+
+/* ---------- sections ---------- */
+main > section { margin-top: 80px; }
+main > section + section { margin-top: 40px; }
+.text, .text-wide { margin-left: auto; margin-right: auto; padding: 0 var(--gutter); }
+.text { max-width: calc(var(--text) + 2 * var(--gutter)); }
+.text-wide { max-width: calc(940px + 2 * var(--gutter)); }
+.text p { color: var(--ink-2); }
+.text h2 + h3 { margin-top: 1.4rem; }
+h2, h3 { text-align: center; }
+.text h2 { margin-bottom: 1rem; }
+.caption p { text-align: center; }
+
+.overview { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; background: #000; border-radius: 6px; }
+
+.figure { max-width: calc(var(--wide) + 2 * var(--gutter)); margin: 24px auto 0; padding: 0 var(--gutter); }
+.figure img { width: 100%; }
+
+/* ---------- galleries ---------- */
+.gallery { max-width: calc(var(--wide) + 2 * var(--gutter)); margin: 14px auto 0; padding: 0 var(--gutter); }
+.gallery-narrow { max-width: calc(620px + 2 * var(--gutter)); }
+.tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; margin-bottom: 12px; }
+.tabs button {
+  border: 0; background: none; padding: 4px 0; cursor: pointer;
+  font: 500 0.93rem/1.4 var(--sans); color: var(--ink-3);
+  border-bottom: 2px solid transparent;
+}
+.tabs button:hover { color: var(--ink); }
+.tabs button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+.gallery .frame { overflow-x: auto; overflow-y: hidden; }
+.gallery .frame video { width: 100%; cursor: pointer; }
+.gallery:not(.gallery-narrow) .frame video { min-width: 640px; }
+
+/* ---------- compare player ---------- */
+.cmp { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.cmp figure { margin: 0; }
+.cmp-2 { grid-template-columns: repeat(2, 1fr); }
+.gallery.compare-2 { max-width: calc(760px + 2 * var(--gutter)); }
+/* let long tab rows use the full content width even when the panels are narrower */
+.gallery.compare-2 .tabs { width: min(calc(100vw - 2 * var(--gutter)), var(--wide)); margin-left: 50%; transform: translateX(-50%); }
+.cmp canvas { display: block; width: 100%; height: auto; aspect-ratio: 1; background: #f3f4f6; }
+.cmp .c-input, .cmp .c-pn { cursor: pointer; }
+.cmp figcaption { text-align: center; font-size: 0.9rem; color: var(--ink-2); margin-top: 8px; }
+.cmp figcaption b { color: var(--ink); font-weight: 600; }
+.ours-wrap { position: relative; overflow: hidden; }
+.c-ours { cursor: ew-resize; touch-action: none; }
+.tag {
+  position: absolute; top: 8px; padding: 3px 7px; border-radius: 4px;
+  background: rgba(21, 23, 27, 0.62); color: #fff; font-size: 0.75rem; font-weight: 500;
+  pointer-events: none; transition: opacity 0.15s;
+}
+.tag-l { left: 8px; }
+.tag-r { right: 8px; }
+/* the source video sits, full size, directly under the opaque "Ours" canvas so browsers treat it as on screen */
+.src-video { position: absolute; inset: 0; width: 100%; height: 100%; min-width: 0; max-width: none; object-fit: cover; pointer-events: none; z-index: 0; }
+.c-ours { position: relative; z-index: 1; }
+.tag { z-index: 2; }
+
+.figure figcaption { max-width: var(--text); margin: 14px auto 0; font-size: 0.93rem; color: var(--ink-2); line-height: 1.6; }
+.figure figcaption b { color: var(--ink); }
+
+/* ---------- footer ---------- */
+.footer { height: 96px; }
+
+@media (max-width: 640px) {
+  :root { --gutter: 16px; }
+  body { font-size: 16px; }
+  .masthead { padding-top: 44px; }
+  main > section { margin-top: 64px; }
+  .cmp { grid-template-columns: 1fr 1fr; }
+  .cmp .ours { grid-column: 1 / -1; grid-row: 1; }
+  .cmp-2 { grid-template-columns: 1fr; }
+}

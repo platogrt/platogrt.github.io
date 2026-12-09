@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coloring Plato's Cave</title>
+<link rel="canonical" href="https://platogrt.github.io/">
+<meta name="description" content="Textured 3D reconstruction, including hidden objects, from a single RGB image and two-bounce LiDAR.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Coloring Plato's Cave: Generative Single-View 3D Reconstruction from RGB and Two-Bounce LiDAR">
+<meta property="og:description" content="Textured 3D reconstruction, including hidden objects, from a single RGB image and two-bounce LiDAR.">
+<meta property="og:url" content="https://platogrt.github.io/">
+<meta property="og:image" content="https://platogrt.github.io/static/images/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f4ea8'/%3E%3Cpath d='M7 25 L12 8 L25 11' fill='none' stroke='white' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='12' cy='8' r='2.6' fill='white'/%3E%3Ccircle cx='25' cy='11' r='2.6' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="static/css/style.css?v=6">
+</head>
+<body>
+
+<header class="masthead">
+  <h1>Coloring Plato&rsquo;s Cave</h1>
+  <p class="subtitle">Generative Single-View 3D Reconstruction from RGB and Two-Bounce LiDAR</p>
+
+  <!-- TODO (optional): wrap each name in <a href="homepage">...</a> -->
+  <p class="authors">
+    <span>Eli Underwood<sup>1*</sup></span>
+    <span>Tzofi Klinghoffer<sup>2*</sup></span>
+    <span>Leslie M. Collins<sup>1</sup></span>
+    <span>Ramesh Raskar<sup>2</sup></span>
+  </p>
+  <p class="affiliations">
+    <span><sup>1</sup>Duke University</span>
+    <span><sup>2</sup>MIT</span>
+  </p>
+  <p class="equal">*Equal contribution</p>
+
+  <!-- TODO: when the preprint is posted, set the Paper href to the arXiv page and delete data-soon.
+       Do the same for Code when it is released. -->
+  <div class="links">
+    <a class="link" href="#" data-soon>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5h7l3.5 3.5v11.5H5z M12 2.5V6h3.5 M7.5 10h5 M7.5 13h5"/></svg>
+      Paper
+    </a>
+    <a class="link" href="#" data-soon>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5.5L2.5 10 7 14.5 M13 5.5l4.5 4.5-4.5 4.5"/></svg>
+      Code
+    </a>
+    <a class="link" href="#video">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.5 4.5v11l9-5.5z"/></svg>
+      Video
+    </a>
+  </div>
+</header>
+
+<main>
+
+<section class="teaser">
+  <a href="static/images/teaser.webp" class="teaser-fig">
+    <img src="static/images/teaser.webp" width="2400" height="899" fetchpriority="high"
+      alt="(a) A laser lights visible points in a room; second-bounce light and shadows reveal a cow hidden behind an occluder. (b) A co-located single-photon LiDAR and RGB camera capture time-of-flight measurements and one RGB image. (c) Our estimated depth and RGB, including the hidden cow, from novel views. (d) On a real scene, our novel views have cleaner geometry than PlatoNeRF and are textured.">
+  </a>
+  <p class="tldr">
+    From a single view of co-located RGB and two-bounce LiDAR, we reconstruct complete,
+    textured 3D scenes, including fully hidden objects.
+  </p>
+</section>
+
+<section class="text">
+  <h2>Abstract</h2>
+  <p>
+    Occlusions make single-view 3D reconstruction fundamentally ambiguous: RGB-based generative models can
+    synthesize plausible unseen content, but their novel views may lack photometric consistency and physical
+    grounding. In contrast, LiDAR can exploit indirect light to constrain occluded geometry, yet reconstruction
+    becomes underconstrained with sparse, noisy, or low-resolution measurements. We introduce Plato Gaussian Ray
+    Tracing (PlatoGRT), which combines a single RGB image with co-located two-bounce LiDAR measurements to
+    leverage their complementary strengths. We first reconstruct coarse geometry from two-bounce LiDAR
+    measurements using 3D Gaussian ray tracing, then use this geometry to guide a video diffusion model for
+    novel-view synthesis. LiDAR-derived geometry guides generation to be physically accurate, while visual priors
+    synthesize plausible content where geometry is noisy or missing. A 3D cache improves photometric consistency
+    across generated views, allowing these views to be used to refine geometry and texture the scene. The refined
+    geometry, in turn, guides subsequent rounds of generation, progressively improving scene structure and
+    appearance. Across synthetic and real-world scenes, PlatoGRT achieves up to 7.6&nbsp;dB higher PSNR than RGB
+    baselines and up to 47% lower depth L1 error than LiDAR baselines.
+  </p>
+</section>
+
+<section id="video" class="text-wide">
+  <h2>Video</h2>
+  <iframe class="overview" width="1658" height="933" loading="lazy"
+    src="https://www.youtube.com/embed/jxuKkQWhVbY"
+    title="Coloring Plato's Cave: Generative Single-View 3D Reconstruction from RGB and Two-Bounce LiDAR"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</section>
+
+<section class="text">
+  <h2>Method</h2>
+</section>
+<figure class="figure">
+  <img src="static/images/method.webp" width="2200" height="750" loading="lazy" alt="Method overview: (a) LiDAR Gaussian ray tracing, (b) autoregressive novel-view diffusion with a 3D cache, (c) progressive refinement of the reconstruction.">
+  <figcaption>
+    PlatoGRT reconstructs a textured 3D scene from a single RGB image and two-bounce lidar, represented with
+    3D Gaussians. <b>(a)</b> Primary and secondary rays rendered from the Gaussians are supervised with measured
+    two-bounce arrival times and shadows to carve out visible and occluded geometry. <b>(b)</b> A video diffusion
+    model then generates views along an orbit around the input camera, one round at a time, and these views are
+    distilled back into the Gaussians to improve geometry photometric consistency. <b>(c)</b> Finally, we refine
+    the full set of RGB predictions and distill them back into the 3D reconstruction.
+  </figcaption>
+</figure>
+
+<section class="text caption">
+  <h2>Results</h2>
+  <h3>Simulated scenes</h3>
+  <p>Ours vs. PlatoNeRF along a 100-view orbit, from the same LiDAR data. Drag across our result to compare depth and RGB.</p>
+</section>
+<div class="gallery compare" data-scenes="spot_113:Cow, snail_120:Snail, cabinet_97:Cabinet, bunny_42:Bunny, desk_95:Desk, monitor_101:Computer"></div>
+
+<section class="text caption">
+  <h3>Real-world captures</h3>
+  <p>Real two-bounce LiDAR is noisy. Our reconstructions give cleaner geometry than PlatoNeRF, even with a single illumination point.</p>
+</section>
+<div class="gallery compare" data-scenes="mannequin:Mannequin, sb3d_1light:Geometric (1 illumination point)"></div>
+
+<section class="text caption">
+  <h3>Comparison with novel-view synthesis methods</h3>
+  <p>Ground truth, ours, and seven RGB-only and depth-conditioned baselines on the same scenes.</p>
+</section>
+<div class="gallery gallery-narrow" data-kind="panel" data-scenes="spot_113:Cow, snail_120:Snail, cabinet_97:Cabinet, bunny_42:Bunny, desk_95:Desk, monitor_101:Computer"></div>
+
+<section class="text caption">
+  <h2>Additional results</h2>
+  <h3>LiDAR resolution and illumination points</h3>
+  <p>Depth from LiDAR alone and after our RGB refinement, as the sensor gets coarser or the illumination sparser. Drag across our result to compare the two.</p>
+</section>
+<div class="gallery compare compare-2" data-layout="refine" data-scenes="abl_full:Full sensor, abl_s8:64² pixels, abl_s16:32² pixels, abl_s32:16² pixels, abl_t256:256 ps bins, abl_t512:512 ps bins, abl_l12:12 illumination points, abl_l6:6 illumination points"></div>
+
+<section class="text caption">
+  <h3>Three-bounce LiDAR</h3>
+  <p>The same pipeline, starting from three-bounce instead of two-bounce measurements. Drag across our result to compare depth before and after RGB refinement.</p>
+</section>
+<div class="gallery compare compare-2" data-layout="refine" data-scenes="3b_scene_130_s32_cognac_back:Cognac chair, 3b_scene_134_s32_greychannel_back:Grey chair, 3b_scene_136_s32_whitesolid_back:White chair"></div>
+
+<section class="text caption">
+  <h3>Out-of-distribution scenes</h3>
+  <p>Objects and room shapes unlike anything the diffusion model was fine-tuned on. Drag across our result to compare depth and RGB.</p>
+</section>
+<div class="gallery compare compare-2" data-layout="ood" data-scenes="dragon_142:Dragon, elephant_141:Elephant, triceratops_145:Triceratops, curved_144:Curved walls"></div>
+
+<!-- TODO: add BibTeX once the preprint is posted, e.g.
+<section class="text">
+  <h2>BibTeX</h2>
+  <pre><code>@article{underwood2026coloring,
+  title   = {Coloring {Plato's} Cave: Generative Single-View {3D} Reconstruction from {RGB} and Two-Bounce {LiDAR}},
+  author  = {Underwood, Eli and Klinghoffer, Tzofi and Collins, Leslie M. and Raskar, Ramesh},
+  journal = {arXiv preprint arXiv:XXXX.XXXXX},
+  year    = {2026},
+}</code></pre>
+</section>
+-->
+
+</main>
+
+<div class="footer"></div>
+
+<script src="static/js/main.js?v=3"></script>
+</body>
+</html>
