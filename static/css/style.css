@@ -47,7 +47,7 @@ p { margin: 0 0 1rem; }
 .authors { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 26px; margin: 30px 0 4px; font-size: 1.08rem; }
 .authors sup, .affiliations sup { font-size: 0.68em; color: var(--ink-3); margin-left: 1px; }
 .affiliations { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 22px; color: var(--ink-2); margin: 0; }
-.equal { font-size: 0.88rem; color: var(--ink-3); margin: 4px 0 0; }
+.equal { font-size: 0.88rem; color: var(--ink-3); margin: 4px auto 0; max-width: 52ch; }
 
 .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 26px; }
 .link {
@@ -138,3 +138,7 @@ h2, h3 { text-align: center; }
   .cmp .ours { grid-column: 1 / -1; grid-row: 1; }
   .cmp-2 { grid-template-columns: 1fr; }
 }
+
+/* ---------- bibtex ---------- */
+pre { background: #f5f6f8; border: 1px solid var(--rule); border-radius: 6px; padding: 16px 18px; overflow-x: auto; font-size: 0.82rem; line-height: 1.55; }
+pre code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--ink); }
